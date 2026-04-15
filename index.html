@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelLab — Digital Image Processing Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Pixel<b>Lab</b></span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-section="arithmetic">Arithmetic</button>
+      <button class="nav-btn" data-section="transforms">Transforms</button>
+      <button class="nav-btn" data-section="geometric">Geometric</button>
+      <button class="nav-btn" data-section="enhancement">Enhancement</button>
+      <button class="nav-btn" data-section="filters">Filters</button>
+      <button class="nav-btn" data-section="frequency">Frequency</button>
+      <button class="nav-btn" data-section="restoration">Restoration</button>
+      <button class="nav-btn" data-section="compression">Compression</button>
+      <button class="nav-btn" data-section="reconstruction">Reconstruction</button>
+      <button class="nav-btn ai-btn" data-section="ai">✦ AI Studio</button>
+    </nav>
+  </header>
+
+  <!-- Main workspace -->
+  <main>
+    <!-- Upload Zone -->
+    <div id="upload-zone" class="upload-zone">
+      <div class="upload-inner">
+        <div class="upload-icon">⬡</div>
+        <p class="upload-title">Drop image(s) here or click to upload</p>
+        <p class="upload-sub">Supports PNG, JPG, BMP, TIFF — upload multiple images for arithmetic ops</p>
+        <input type="file" id="file-input" accept="image/*" multiple>
+        <div id="image-slots" class="image-slots"></div>
+      </div>
+    </div>
+
+    <!-- Canvas workspace -->
+    <div id="workspace" class="workspace hidden">
+
+      <!-- LEFT: Input + image tray -->
+      <div class="left-col">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span id="input-label">Input A</span>
+            <button id="reset-btn" class="icon-btn" title="Reset">↺</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="input-canvas"></canvas>
+          </div>
+          <div class="image-info" id="image-info"></div>
+        </div>
+
+        <!-- Image tray (always visible) -->
+        <div class="image-tray" id="image-tray">
+          <div class="tray-header">
+            <span class="tray-title">Images</span>
+            <button id="add-image-btn" class="add-img-btn" title="Add image">+ Add Image</button>
+            <input type="file" id="add-file-input" accept="image/*" multiple style="display:none">
+          </div>
+          <div class="tray-slots" id="tray-slots"></div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: Controls -->
+      <div class="controls-panel" id="controls-panel"></div>
+
+      <!-- RIGHT: Output + Pipeline -->
+      <div class="right-col">
+        <!-- Single Output -->
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span>Output</span>
+            <button id="download-btn" class="icon-btn" title="Download">↓</button>
+            <button id="use-output-btn" class="icon-btn" title="Use as input">⇄</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="output-canvas"></canvas>
+          </div>
+          <div id="output-info" class="image-info"></div>
+        </div>
+
+        <!-- Pipeline Panel -->
+        <div class="pipeline-panel" id="pipeline-panel">
+          <div class="tray-header">
+            <span class="tray-title">⬡ Op Pipeline</span>
+            <button id="pipeline-back-btn" class="add-img-btn" style="border-color:var(--accent3);color:var(--accent3);background:rgba(245,158,11,.08)" title="Remove last step">← Back</button>
+            <button id="pipeline-clear-btn" class="add-img-btn" style="border-color:var(--danger);color:var(--danger);background:rgba(239,68,68,.1)" title="Clear all steps">✕ Clear</button>
+          </div>
+          <div class="pipeline-hint" id="pipeline-hint">
+            Add operations to pipeline → apply them in sequence to the input image.
+          </div>
+          <!-- Op selector inside pipeline -->
+          <div class="pipeline-op-row" id="pipeline-op-row">
+            <select id="pipeline-op-select" class="pipeline-select"></select>
+            <button id="pipeline-add-op-btn" class="add-img-btn">+ Add Step</button>
+          </div>
+          <!-- Steps list -->
+          <div class="pipeline-steps" id="pipeline-steps"></div>
+          <!-- Run button -->
+          <button id="pipeline-run-btn" class="run-btn" style="margin-top:8px">▶ Run Pipeline</button>
+          <!-- Pipeline output thumbnails -->
+          <div class="pipeline-outputs" id="pipeline-outputs"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Result message -->
+    <div id="result-msg" class="result-msg hidden"></div>
+  </main>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <p id="loading-text">Processing…</p>
+    </div>
+  </div>
+</div>
+
+<canvas id="img2-canvas" style="display:none"></canvas>
+<script src="dip.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
